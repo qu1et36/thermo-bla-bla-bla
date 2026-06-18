@@ -1,0 +1,682 @@
+/* ===== СТИЛИ ДЛЯ КАТАЛОГА ===== */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 30px 0;
+    justify-items: center;
+    align-items: stretch; /* Растягиваем карточки по высоте */
+}
+
+.catalog-item {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(2px);
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Растягиваем на всю высоту ячейки */
+}
+
+.catalog-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    border-color: #c0392b;
+    background: rgba(255, 255, 255, 1);
+}
+
+/* ===== ФОН КАРТИНОК ТОВАРОВ (ФИКСИРОВАННАЯ ВЫСОТА) ===== */
+.catalog-item-img {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: rgb(190, 190, 190);
+    flex-shrink: 0; /* Запрещаем сжатие */
+}
+
+.catalog-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.catalog-item:hover .catalog-item-img img {
+    transform: scale(1.05);
+}
+
+/* ===== БЛОК С НАЗВАНИЕМ И ОПИСАНИЕМ (РАСТЯГИВАЕТСЯ) ===== */
+.catalog-item-content {
+    padding: 20px 25px 25px;
+    text-align: center;
+    background: rgb(190, 190, 190);
+    border-top: 2px solid rgba(255,255,255,0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1; /* Растягиваем на всю доступную высоту */
+    min-height: 120px;
+}
+
+.catalog-item-content h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1a5276;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    flex-shrink: 0; /* Заголовок не сжимается */
+}
+
+.catalog-item-content p {
+    color: #2c3e50;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    flex: 1; /* Описание занимает всё свободное место */
+}
+
+/* ===== ГРУППЫ КАТАЛОГА (ОДИНАКОВАЯ ШИРИНА) ===== */
+.catalog-group {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%; /* Группа занимает всю ширину */
+}
+
+.catalog-group .catalog-grid {
+    width: 100%; /* Сетка занимает всю ширину группы */
+}
+Полный обновлённый catalog-style.css:
+css
+/* ============================================
+   ПОЛНОСТЬЮ ОТДЕЛЬНЫЙ СТИЛЬ ДЛЯ СТРАНИЦЫ КАТАЛОГА
+   Копирует основной дизайн, но с уникальными настройками
+   ============================================ */
+
+/* ----- БАЗОВЫЕ СБРОСЫ ----- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', 'Roboto', Arial, sans-serif;
+    /* ФОНОВАЯ КАРТИНКА ДЛЯ КАТАЛОГА */
+    background-image: url('images/back1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: #1a1a2e;
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* ----- КОНТЕЙНЕР ----- */
+.container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+/* ----- ЗАГОЛОВКИ ----- */
+h1 {
+    font-size: 2.8rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #1a5276 0%, #c0392b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin-bottom: 1rem;
+    border-left: 5px solid #c0392b;
+    padding-left: 20px;
+}
+
+h2 {
+    font-size: 2rem;
+    font-weight: 600;
+    color: #1a5276;
+    margin-bottom: 1.5rem;
+    position: relative;
+    display: inline-block;
+}
+
+h2:after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 60px;
+    height: 3px;
+    background: #c0392b;
+}
+
+h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #1a5276;
+    margin-bottom: 0.75rem;
+}
+
+/* ===== ХЕДЕР И НАВИГАЦИЯ (ЧЁРНЫЙ ФОН) ===== */
+header {
+    background: #000000;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+    border-bottom: 2px solid #c0392b;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 40px;
+}
+
+.logo-area {
+    flex-shrink: 0;
+    order: 1;
+}
+
+.logo-area img {
+    max-height: 150px;
+    width: auto;
+    display: block;
+    border: none;
+    outline: none;
+    background: transparent;
+}
+
+nav {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    order: 2;
+}
+
+.nav-links {
+    display: flex;
+    gap: 32px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.2s;
+    padding: 8px 0;
+    font-size: 1rem;
+}
+
+.nav-links a:hover {
+    color: #e74c3c;
+    border-bottom: 2px solid #e74c3c;
+}
+
+.balance-spacer {
+    width: 80px;
+    visibility: hidden;
+    order: 3;
+}
+
+/* ===== ОСНОВНОЙ КОНТЕНТ ===== */
+main {
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
+    margin: 0;
+}
+
+.simple-section {
+    padding: 60px 0;
+}
+
+/* ===== БЛОК "КАТАЛОГ ПРОДУКЦИИ" (СЕРЫЙ ФОН) ===== */
+.about-text {
+    margin: 20px 0 50px 0;
+    background: rgb(190, 190, 190);
+    border-radius: 28px;
+    padding: 40px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border-top: 4px solid #c0392b;
+    border-bottom: 4px solid #1a5276;
+}
+
+.company-description {
+    background: transparent;
+    padding: 0;
+    margin: 20px 0 0 0;
+    color: #2c3e50;
+    font-size: 1.05rem;
+    line-height: 1.7;
+    font-weight: 400;
+}
+
+.company-description p {
+    margin-bottom: 1.2rem;
+}
+
+.company-description strong {
+    color: #c0392b;
+    font-weight: 600;
+}
+
+.company-description .highlight {
+    color: #1a5276;
+    font-weight: 600;
+}
+
+/* ===== СТИЛИ ДЛЯ КАТАЛОГА ===== */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin: 30px 0;
+    justify-items: center;
+    align-items: stretch;
+}
+
+.catalog-item {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.3);
+    backdrop-filter: blur(2px);
+    width: 100%;
+    max-width: 380px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.catalog-item:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.25);
+    border-color: #c0392b;
+    background: rgba(255, 255, 255, 1);
+}
+
+/* ===== ФОН КАРТИНОК ТОВАРОВ ===== */
+.catalog-item-img {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+    background: rgb(190, 190, 190);
+    flex-shrink: 0;
+}
+
+.catalog-item-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.3s;
+}
+
+.catalog-item:hover .catalog-item-img img {
+    transform: scale(1.05);
+}
+
+/* ===== БЛОК С НАЗВАНИЕМ И ОПИСАНИЕМ ===== */
+.catalog-item-content {
+    padding: 20px 25px 25px;
+    text-align: center;
+    background: rgb(190, 190, 190);
+    border-top: 2px solid rgba(255,255,255,0.3);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: 1;
+    min-height: 120px;
+}
+
+.catalog-item-content h3 {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #1a5276;
+    margin-bottom: 8px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    flex-shrink: 0;
+}
+
+.catalog-item-content p {
+    color: #2c3e50;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin: 0;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    flex: 1;
+}
+
+/* ===== ГРУППЫ КАТАЛОГА ===== */
+.catalog-group {
+    margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.catalog-group .catalog-grid {
+    width: 100%;
+}
+
+.group-title {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.group-title h2 {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: #1a5276;
+    display: inline-block;
+    position: relative;
+    background: rgba(190, 190, 190, 0.8);
+    padding: 10px 30px;
+    border-radius: 16px;
+    backdrop-filter: blur(3px);
+}
+
+.group-title h2:after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background: #c0392b;
+}
+
+/* ===== РАЗДЕЛИТЕЛЬ МЕЖДУ ГРУППАМИ ===== */
+.group-divider {
+    height: 60px;
+    margin: 30px 0 40px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.group-divider::after {
+    content: '';
+    width: 80%;
+    max-width: 600px;
+    height: 2px;
+    background: linear-gradient(to right, transparent, rgba(50,50,50,0.6), rgba(50,50,50,0.6), transparent);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.group-divider::before {
+    content: '✦';
+    color: #c0392b;
+    font-size: 1.5rem;
+    background: rgba(190, 190, 190, 0.8);
+    padding: 0 20px;
+    position: relative;
+    z-index: 1;
+    border-radius: 50%;
+    backdrop-filter: blur(3px);
+}
+
+/* ===== КНОПКИ ===== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 40px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+    cursor: pointer;
+    border: none;
+    font-size: 0.95rem;
+    font-family: inherit;
+}
+
+.btn-red {
+    background: #c0392b;
+    color: white;
+    box-shadow: 0 4px 12px rgba(192,57,43,0.3);
+}
+
+.btn-red:hover {
+    background: #a93226;
+    transform: translateY(-2px);
+}
+
+/* ===== ФУТЕР (ЧЁРНЫЙ ФОН) ===== */
+footer {
+    background: #000000;
+    color: #bdc3c7;
+    padding: 50px 0 25px;
+    margin-top: 40px;
+    border-top: 3px solid #c0392b;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 40px;
+    margin-bottom: 30px;
+}
+
+.footer-col h4 {
+    color: white;
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+    position: relative;
+    display: inline-block;
+}
+
+.footer-col h4:after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 40px;
+    height: 2px;
+    background: #c0392b;
+}
+
+.footer-col p, .footer-col a {
+    color: #95a5a6;
+    text-decoration: none;
+    line-height: 1.8;
+}
+
+.footer-col a:hover {
+    color: #e74c3c;
+}
+
+.copyright {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid #1a3a5c;
+    font-size: 0.8rem;
+}
+
+/* ===== АДАПТИВНОСТЬ ===== */
+@media (max-width: 1024px) {
+    .catalog-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 25px;
+    }
+    
+    .catalog-item {
+        max-width: 340px;
+    }
+}
+
+@media (max-width: 850px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+    
+    .catalog-item {
+        max-width: 350px;
+    }
+    
+    .catalog-item-img {
+        height: 200px;
+    }
+    
+    .header-flex {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 20px;
+    }
+    
+    .logo-area {
+        text-align: left;
+        order: 1;
+    }
+    
+    .logo-area img {
+        max-height: 120px;
+    }
+    
+    nav {
+        order: 2;
+        justify-content: center;
+    }
+    
+    .nav-links {
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .balance-spacer {
+        display: none;
+    }
+    
+    body {
+        background-attachment: scroll;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .about-text {
+        padding: 25px;
+    }
+}
+
+@media (max-width: 550px) {
+    .container {
+        padding: 0 16px;
+    }
+    
+    .simple-section {
+        padding: 40px 0;
+    }
+    
+    .catalog-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+    }
+    
+    .catalog-item {
+        max-width: 100%;
+    }
+    
+    .catalog-item-img {
+        height: 150px;
+    }
+    
+    .catalog-item-content {
+        padding: 12px 15px 15px;
+        min-height: 80px;
+    }
+    
+    .catalog-item-content h3 {
+        font-size: 0.95rem;
+    }
+    
+    .catalog-item-content p {
+        font-size: 0.8rem;
+    }
+    
+    .about-text {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 1.5rem;
+    }
+    
+    .group-title h2 {
+        font-size: 1.1rem;
+        padding: 6px 15px;
+    }
+    
+    .group-divider {
+        height: 40px;
+        margin: 20px 0 25px;
+    }
+    
+    .group-divider::before {
+        font-size: 1rem;
+        padding: 0 12px;
+    }
+    
+    .group-divider::after {
+        width: 90%;
+    }
+    
+    .nav-links {
+        gap: 14px;
+    }
+    
+    .nav-links a {
+        font-size: 0.85rem;
+    }
+    
+    .logo-area img {
+        max-height: 100px;
+    }
+    
+    .footer-grid {
+        gap: 25px;
+    }
+}
+
+@media (max-width: 400px) {
+    .catalog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .catalog-item {
+        max-width: 100%;
+    }
+    
+    .catalog-item-img {
+        height: 200px;
+    }
